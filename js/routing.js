@@ -1,9 +1,9 @@
-const ROUTING_PROFILES = { driving: "driving", walking: "foot" };
-
 export async function getRoute(start, end, profile = "driving") {
-  const serviceProfile = ROUTING_PROFILES[profile] || "driving";
   const coordinates = `${start.longitude},${start.latitude};${end.longitude},${end.latitude}`;
-  const url = `https://router.project-osrm.org/route/v1/${serviceProfile}/${coordinates}?overview=full&geometries=geojson&steps=true`;
+  const endpoint = profile === "walking"
+    ? "https://routing.openstreetmap.de/routed-foot/route/v1/driving"
+    : "https://router.project-osrm.org/route/v1/driving";
+  const url = `${endpoint}/${coordinates}?overview=full&geometries=geojson&steps=true`;
   const response = await fetch(url);
   if (!response.ok) throw new Error("Could not calculate a route right now.");
   const data = await response.json();
