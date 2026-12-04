@@ -108,7 +108,10 @@ $("#routeForm").addEventListener("submit", async event => {
   button.disabled = true;
   button.innerHTML = "Calculating route…";
   try {
-    const [start, end] = await Promise.all([geocodeInput(fromValue), geocodeInput(toValue)]);
+    const start = fromValue.toLowerCase() === "my location" && state.start
+      ? state.start
+      : await geocodeInput(fromValue);
+    const end = await geocodeInput(toValue);
     const route = await getRoute(start, end, state.profile);
     state.start = start;
     state.end = end;
@@ -200,6 +203,9 @@ map.on("mousemove", event => {
   $("#coordinates").textContent = `${event.lngLat.lat.toFixed(4)}°, ${event.lngLat.lng.toFixed(4)}°`;
 });
 map.on("load", () => loading.classList.add("hidden"));
+map.on("style.load", () => {
+  if (state.route) addRouteLayer();
+});
 map.on("error", event => {
   if (event.error?.message) console.warn("Map error:", event.error.message);
 });
