@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101513">
+  <meta name="description" content="ATLAS — explore places, understand the world, and find your way.">
+  <title>ATLAS — Find your way</title>
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="preconnect" href="https://tile.openstreetmap.org">
+  <link rel="preconnect" href="https://nominatim.openstreetmap.org">
+  <link href="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.css" rel="stylesheet">
+  <link href="./css/main.css" rel="stylesheet">
+  <link href="./css/map.css" rel="stylesheet">
+  <script defer src="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.js"></script>
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <main class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <header class="brand-row">
+        <a class="brand" href="./" aria-label="ATLAS home"><span class="brand-mark">A</span><span>ATLAS</span></a>
+        <span class="build-tag">BETA</span>
+        <button class="icon-button mobile-close" id="closeSidebar" aria-label="Close sidebar">×</button>
+      </header>
+
+      <section class="intro">
+        <p class="eyebrow">THE WORLD, IN REACH</p>
+        <h1>Find your<br><span>next direction.</span></h1>
+        <p class="intro-copy">Search anywhere. Plan a route. Explore what’s around you.</p>
+      </section>
+
+      <section class="search-section" aria-label="Place search">
+        <form id="searchForm" class="search-box">
+          <span class="search-glyph">⌕</span>
+          <input id="searchInput" type="search" placeholder="Search places or addresses" autocomplete="off" aria-label="Search places or addresses">
+          <button type="submit" aria-label="Search">↵</button>
+        </form>
+        <div id="searchStatus" class="status-line" aria-live="polite">Try a city, landmark, or address</div>
+        <div id="searchResults" class="search-results"></div>
+      </section>
+
+      <div class="sidebar-divider"></div>
+
+      <section class="route-section">
+        <div class="section-heading">
+          <div><p class="eyebrow">GET SOMEWHERE</p><h2>Plan a route</h2></div>
+          <button class="text-button" id="swapRoute" type="button" title="Swap locations">⇅ Swap</button>
+        </div>
+        <form id="routeForm" class="route-form">
+          <div class="route-inputs">
+            <span class="route-line"><i></i><i></i></span>
+            <label><span class="sr-only">Starting point</span><input id="routeFrom" placeholder="Starting point" autocomplete="off"></label>
+            <label><span class="sr-only">Destination</span><input id="routeTo" placeholder="Where to?" autocomplete="off"></label>
+          </div>
+          <div class="travel-modes" role="group" aria-label="Travel mode">
+            <button class="mode-button active" type="button" data-profile="driving" aria-pressed="true"><span>↗</span> Drive</button>
+            <button class="mode-button" type="button" data-profile="walking" aria-pressed="false"><span>♙</span> Walk</button>
+          </div>
+          <button class="primary-button" type="submit">Find route <span>→</span></button>
+        </form>
+        <div id="routeSummary" class="route-summary" aria-live="polite"></div>
+      </section>
+
+      <div class="sidebar-divider"></div>
+
+      <section class="explore-section">
+        <p class="eyebrow">QUICK ACCESS</p>
+        <button class="quick-action" id="locateMe" type="button"><span class="quick-icon">◎</span><span><strong>My location</strong><small>Center the map on you</small></span><span class="quick-arrow">↗</span></button>
+        <button class="quick-action" id="clearMap" type="button"><span class="quick-icon">⌁</span><span><strong>Reset map</strong><small>Clear route and markers</small></span><span class="quick-arrow">↗</span></button>
+      </section>
+
+      <footer class="sidebar-footer"><span class="footer-dot"></span> Mapping a more open world <span class="footer-version">0.1.0</span></footer>
+    </aside>
+
+    <section class="map-stage" aria-label="Interactive map">
+      <div id="map" class="map-canvas"></div>
+      <div class="map-topbar">
+        <button class="floating-button menu-button" id="openSidebar" aria-label="Open menu">☰</button>
+        <div class="map-context"><span class="live-dot"></span><span id="mapContext">Explore the world</span></div>
+        <div class="map-top-actions">
+          <button class="floating-button" id="styleToggle" type="button" aria-label="Toggle map style" title="Toggle map style">◐</button>
+          <button class="floating-button" id="fullscreen" type="button" aria-label="Toggle fullscreen" title="Fullscreen">⛶</button>
+        </div>
+      </div>
+      <div class="map-controls">
+        <button class="map-control" id="zoomIn" aria-label="Zoom in">+</button>
+        <button class="map-control" id="zoomOut" aria-label="Zoom out">−</button>
+        <span class="control-separator"></span>
+        <button class="map-control locate-control" id="mapLocate" aria-label="My location" title="My location">◎</button>
+      </div>
+      <div class="map-attribution">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a> contributors · <a href="https://maplibre.org/" target="_blank" rel="noreferrer">MapLibre</a></div>
+      <div class="map-coordinates" id="coordinates">0.0000°, 0.0000°</div>
+      <div class="map-toast" id="mapToast" role="status"></div>
+      <div class="map-loading" id="mapLoading"><span class="loading-spinner"></span><span>Loading map</span></div>
+    </section>
+  </main>
+</body>
+</html>
